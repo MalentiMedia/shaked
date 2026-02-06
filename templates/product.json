@@ -1,0 +1,12 @@
+
+{
+  "sections": {
+    "main": {
+      "type": "shaked-product-showcase",
+      "settings": {
+        "label": "Featured Cocktail"
+      }
+    }
+  },
+  "order": ["main"]
+}

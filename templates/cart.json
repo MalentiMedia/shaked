@@ -1,0 +1,14 @@
+
+{
+  "sections": {
+    "main": {
+      "type": "shaked-philosophy",
+      "settings": {
+        "tag": "Your Order",
+        "title": "Your Selection",
+        "body": "Ready to decant? Proceed to checkout below."
+      }
+    }
+  },
+  "order": ["main"]
+}

@@ -1,0 +1,118 @@
+
+<section class="shaked-hero">
+  <div class="hero-bg-glow"></div>
+  
+  <div class="container hero-content reveal">
+    {% if section.settings.seal_image %}
+      <div class="hero-seal">
+        <img src="{{ section.settings.seal_image | image_url: width: 400 }}" alt="SHAKED SEAL">
+      </div>
+    {% endif %}
+
+    <h1 class="hero-title">
+      {{ section.settings.title_line_1 }}<br>
+      <span class="hero-subtitle">{{ section.settings.title_line_2 }}</span>
+    </h1>
+
+    <p class="hero-text">{{ section.settings.subtext }}</p>
+
+    <a href="{{ section.settings.button_link }}" class="btn-luxury">
+      {{ section.settings.button_label }}
+    </a>
+  </div>
+</section>
+
+<style>
+  .shaked-hero {
+    height: 95vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    position: relative;
+    padding-top: 90px;
+  }
+  .hero-bg-glow {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at center, rgba(201,162,77,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-seal {
+    margin-bottom: 3rem;
+  }
+  .hero-seal img {
+    height: 200px;
+    width: auto;
+    filter: invert(1) brightness(1.2);
+  }
+  .hero-title {
+    font-size: clamp(4rem, 15vw, 12rem);
+    line-height: 0.75;
+    font-weight: 900;
+    margin-bottom: 2rem;
+    font-style: italic;
+  }
+  .hero-subtitle {
+    font-family: var(--font-body);
+    font-weight: 300;
+    font-size: clamp(1.5rem, 5vw, 3rem);
+    font-style: normal;
+    color: var(--color-gold);
+    display: block;
+    margin-top: 2rem;
+    letter-spacing: 0.2em;
+  }
+  .hero-text {
+    max-width: 600px;
+    margin: 0 auto 3rem;
+    text-transform: uppercase;
+    letter-spacing: 0.6em;
+    font-size: 10px;
+    opacity: 0.5;
+    line-height: 2;
+  }
+</style>
+
+{% schema %}
+{
+  "name": "SHAKED Hero",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "seal_image",
+      "label": "Seal Image (Logo)"
+    },
+    {
+      "type": "text",
+      "id": "title_line_1",
+      "label": "Title Line 1",
+      "default": "SHAKED."
+    },
+    {
+      "type": "text",
+      "id": "title_line_2",
+      "label": "Title Line 2",
+      "default": "The New Standard."
+    },
+    {
+      "type": "textarea",
+      "id": "subtext",
+      "label": "Description",
+      "default": "Bar-quality cocktails. Ice-cold aluminum. Nitro-infused for the ultimate texture."
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button Label",
+      "default": "Explore Collection"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button Link"
+    }
+  ],
+  "presets": [{ "name": "SHAKED Hero" }]
+}
+{% endschema %}

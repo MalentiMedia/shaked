@@ -1,0 +1,14 @@
+
+{
+  "sections": {
+    "main": {
+      "type": "shaked-philosophy",
+      "settings": {
+        "tag": "Collection",
+        "title": "The Full Archive",
+        "body": "Explore our limited editions and house pours."
+      }
+    }
+  },
+  "order": ["main"]
+}

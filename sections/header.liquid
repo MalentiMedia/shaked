@@ -1,0 +1,89 @@
+
+<header class="main-header">
+  <div class="container header-inner">
+    <nav class="nav-left">
+      {% for link in section.settings.menu.links %}
+        <a href="{{ link.url }}" class="nav-link">{{ link.title }}</a>
+      {% endfor %}
+    </nav>
+
+    <div class="logo">
+      <a href="{{ routes.root_url }}">
+        {% if section.settings.logo %}
+          <img src="{{ section.settings.logo | image_url: width: 200 }}" alt="{{ shop.name }}" width="100">
+        {% else %}
+          <span class="logo-text">SHAKED</span>
+        {% endif %}
+      </a>
+    </div>
+
+    <div class="nav-right">
+      <a href="{{ routes.cart_url }}" class="cart-link">
+        ORDER ({{ cart.item_count }})
+      </a>
+    </div>
+  </div>
+</header>
+
+<style>
+  .main-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 100;
+    background: rgba(0,0,0,0.8);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    height: 90px;
+    display: flex;
+    align-items: center;
+  }
+  .header-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+  }
+  .nav-link, .cart-link {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.4em;
+    padding: 0 1.5rem;
+    opacity: 0.6;
+    transition: opacity 0.3s;
+  }
+  .nav-link:hover, .cart-link:hover { opacity: 1; color: var(--color-gold); }
+  .logo-text {
+    font-family: var(--font-heading);
+    font-weight: 900;
+    font-size: 1.5rem;
+    letter-spacing: 0.2em;
+  }
+  .logo img {
+    filter: invert(1);
+  }
+  @media (max-width: 768px) {
+    .nav-left { display: none; }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Header",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Logo Image"
+    },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Menu",
+      "default": "main-menu"
+    }
+  ]
+}
+{% endschema %}

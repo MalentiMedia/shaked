@@ -1,0 +1,61 @@
+
+<section class="shaked-philosophy">
+  <div class="container reveal text-center">
+    <span class="philosophy-tag">{{ section.settings.tag }}</span>
+    <h2 class="philosophy-title">{{ section.settings.title }}</h2>
+    <p class="philosophy-body">{{ section.settings.body }}</p>
+    <div class="philosophy-divider"></div>
+  </div>
+</section>
+
+<style>
+  .shaked-philosophy {
+    padding: 150px 0;
+    background: #050505;
+  }
+  .philosophy-tag {
+    display: block;
+    color: var(--color-gold);
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 0.8em;
+    margin-bottom: 3rem;
+    opacity: 0.6;
+  }
+  .philosophy-title {
+    font-size: clamp(3rem, 8vw, 7rem);
+    line-height: 0.85;
+    margin-bottom: 4rem;
+    max-width: 1000px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .philosophy-body {
+    font-size: 1.25rem;
+    color: #888;
+    max-width: 700px;
+    margin: 0 auto 4rem;
+    line-height: 1.8;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .philosophy-divider {
+    width: 100px;
+    height: 1px;
+    background: var(--color-gold);
+    margin: 0 auto;
+    opacity: 0.3;
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Philosophy",
+  "settings": [
+    { "type": "text", "id": "tag", "label": "Small Tag", "default": "THE CONCEPT" },
+    { "type": "text", "id": "title", "label": "Title", "default": "Perfection from aluminum. No compromises." },
+    { "type": "textarea", "id": "body", "label": "Body Text", "default": "SHAKED brings the bar to your hand. No glassware needed, no bartender required. Our nitro-technology creates that iconic velvet foam with every pop." }
+  ],
+  "presets": [{ "name": "Philosophy" }]
+}
+{% endschema %}

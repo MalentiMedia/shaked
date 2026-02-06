@@ -1,0 +1,76 @@
+
+<footer class="main-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <h2 class="footer-logo">SHAKED</h2>
+      <p class="footer-tagline">Bar quality. Can-perfected.</p>
+    </div>
+    
+    <div class="footer-links">
+      <div class="link-col">
+        <h4>Collection</h4>
+        <nav>
+          <a href="#">Espresso Martini</a>
+          <a href="#">Pink Pornstar</a>
+        </nav>
+      </div>
+      <div class="link-col">
+        <h4>Access</h4>
+        <nav>
+          <a href="#">Ambassador</a>
+          <a href="#">Stockists</a>
+        </nav>
+      </div>
+    </div>
+  </div>
+
+  <div class="container footer-bottom">
+    <p class="disclaimer">PLEASE DRINK RESPONSIBLY. NO 18, NO ALCOHOL.</p>
+    <p class="copyright">&copy; {{ 'now' | date: "%Y" }} SHAKED INTERNATIONAL • DECANTED IN AMSTERDAM & LONDON</p>
+  </div>
+</footer>
+
+<style>
+  .main-footer {
+    padding: 100px 0 50px;
+    border-top: 1px solid rgba(255,255,255,0.05);
+    background: #000;
+  }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    margin-bottom: 80px;
+  }
+  .footer-logo { font-size: 2.5rem; letter-spacing: 0.4em; margin-bottom: 1rem; }
+  .footer-tagline { font-size: 10px; opacity: 0.4; text-transform: uppercase; letter-spacing: 0.5em; }
+  .footer-links {
+    display: flex;
+    justify-content: space-around;
+  }
+  .link-col h4 {
+    font-size: 10px;
+    color: var(--color-gold);
+    margin-bottom: 1.5rem;
+    letter-spacing: 0.4em;
+  }
+  .link-col nav a {
+    display: block;
+    font-size: 10px;
+    margin-bottom: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 0.3em;
+    opacity: 0.5;
+  }
+  .link-col nav a:hover { opacity: 1; }
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.05);
+    padding-top: 50px;
+    text-align: center;
+  }
+  .disclaimer { font-size: 10px; opacity: 0.4; letter-spacing: 0.4em; margin-bottom: 1rem; }
+  .copyright { font-size: 8px; opacity: 0.2; letter-spacing: 0.2em; }
+</style>
+
+{% schema %}
+{ "name": "Footer" }
+{% endschema %}

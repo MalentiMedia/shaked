@@ -1,0 +1,40 @@
+
+{
+  "sections": {
+    "hero": {
+      "type": "shaked-hero",
+      "settings": {
+        "title_line_1": "SHAKED.",
+        "title_line_2": "The New Standard."
+      }
+    },
+    "espresso": {
+      "type": "shaked-product-showcase",
+      "settings": {
+        "fallback_name": "Espresso Martini",
+        "label": "Noir Edition",
+        "tagline": "Shake the night",
+        "accent_color": "#C9A24D"
+      }
+    },
+    "pornstar": {
+      "type": "shaked-product-showcase",
+      "settings": {
+        "fallback_name": "Pornstar Martini",
+        "label": "Lush Edition",
+        "tagline": "Own the night",
+        "accent_color": "#D64561"
+      }
+    },
+    "philosophy": {
+      "type": "shaked-philosophy",
+      "settings": {}
+    }
+  ,
+  "order": [
+    "hero",
+    "espresso",
+    "pornstar",
+    "philosophy"
+  ]}
+}

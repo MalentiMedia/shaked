@@ -1,0 +1,141 @@
+
+{%- assign product = section.settings.product -%}
+
+<section class="product-showcase showcase-{{ section.id }}" id="{{ section.settings.anchor_id }}">
+  <div class="bg-glow" style="background: radial-gradient(circle, {{ section.settings.accent_color | color_modify: 'alpha', 0.1 }} 0%, transparent 75%);"></div>
+
+  <div class="container showcase-grid">
+    <div class="product-info reveal">
+      <span class="product-label" style="color: {{ section.settings.accent_color }}">{{ section.settings.label }}</span>
+      <h2 class="product-title">
+        {{ product.title | default: section.settings.fallback_name | split: ' ' | first }}<br>
+        <span class="product-title-sub">{{ product.title | default: section.settings.fallback_name | split: ' ' | last }}</span>
+      </h2>
+      
+      <div class="product-price-row">
+        <p class="product-tagline">{{ section.settings.tagline }}</p>
+        <span class="price-divider">|</span>
+        <p class="product-price">{{ product.price | money }}</p>
+      </div>
+
+      <p class="product-desc">{{ product.description | strip_html | truncate: 200 }}</p>
+
+      <div class="product-actions">
+        {% if product %}
+          <form method="post" action="/cart/add">
+            <input type="hidden" name="id" value="{{ product.variants.first.id }}">
+            <button type="submit" class="btn-luxury" style="border-color: {{ section.settings.accent_color }}; color: {{ section.settings.accent_color }};">
+              Add to Cart
+            </button>
+          </form>
+        {% else %}
+          <button class="btn-luxury">Coming Soon</button>
+        {% endif %}
+      </div>
+    </div>
+
+    <div class="product-visual reveal">
+      <div class="can-mockup">
+        {% if section.settings.product_image %}
+          <img src="{{ section.settings.product_image | image_url: width: 800 }}" alt="{{ product.title }}" class="can-image">
+        {% endif %}
+        <div class="can-overlay"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .product-showcase {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    padding: 100px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+  }
+  .bg-glow { position: absolute; inset: 0; pointer-events: none; }
+  .showcase-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 100px;
+    align-items: center;
+    z-index: 2;
+  }
+  .product-label {
+    display: block;
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 0.8em;
+    margin-bottom: 1.5rem;
+    text-transform: uppercase;
+  }
+  .product-title {
+    font-size: clamp(4rem, 10vw, 9rem);
+    line-height: 0.75;
+    margin-bottom: 2rem;
+  }
+  .product-title-sub {
+    font-family: var(--font-body);
+    font-size: 3rem;
+    opacity: 0.4;
+    font-weight: 300;
+    letter-spacing: 0;
+  }
+  .product-price-row {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    margin-bottom: 2rem;
+  }
+  .product-tagline {
+    font-size: 1.5rem;
+    font-weight: 300;
+    text-transform: uppercase;
+    color: var(--color-gold);
+  }
+  .product-price { font-weight: 700; font-size: 1.5rem; }
+  .price-divider { opacity: 0.2; font-size: 1.5rem; }
+  .product-desc {
+    font-size: 1.1rem;
+    color: #888;
+    max-width: 450px;
+    margin-bottom: 3rem;
+    line-height: 1.6;
+  }
+  .can-mockup {
+    position: relative;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 50px 100px rgba(0,0,0,0.8);
+    transform: perspective(1000px) rotateY(-5deg);
+  }
+  .can-image { width: 100%; display: block; }
+  .can-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to right, rgba(0,0,0,0.4), transparent, rgba(0,0,0,0.4));
+  }
+  @media (max-width: 992px) {
+    .showcase-grid { grid-template-columns: 1fr; text-align: center; gap: 60px; }
+    .product-desc { margin: 0 auto 3rem; }
+    .product-price-row { justify-content: center; }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Product Showcase",
+  "settings": [
+    { "type": "product", "id": "product", "label": "Product" },
+    { "type": "text", "id": "anchor_id", "label": "Section Anchor ID" },
+    { "type": "text", "id": "fallback_name", "label": "Fallback Name", "default": "Espresso Martini" },
+    { "type": "text", "id": "label", "label": "Upper Label", "default": "Noir Edition" },
+    { "type": "text", "id": "tagline", "label": "Tagline", "default": "Shake the night" },
+    { "type": "color", "id": "accent_color", "label": "Accent Color", "default": "#C9A24D" },
+    { "type": "image_picker", "id": "product_image", "label": "Mockup Image" }
+  ],
+  "presets": [{ "name": "Product Showcase" }]
+}
+{% endschema %}

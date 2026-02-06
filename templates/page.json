@@ -1,0 +1,13 @@
+
+{
+  "sections": {
+    "main": {
+      "type": "shaked-philosophy",
+      "settings": {
+        "tag": "Page",
+        "title": "Information"
+      }
+    }
+  },
+  "order": ["main"]
+}
