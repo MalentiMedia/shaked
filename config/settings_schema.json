@@ -1,10 +1,11 @@
-
 [
   {
     "name": "theme_info",
-    "theme_name": "SHAKED Luxury",
-    "theme_author": "Senior Shopify Engineer",
-    "theme_version": "1.0.0"
+    "theme_info": {
+      "name": "SHAKED Luxury",
+      "author": "Senior Shopify Engineer",
+      "version": "1.0.0"
+    }
   },
   {
     "name": "Colors",
